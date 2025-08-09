@@ -21,12 +21,28 @@ class ListaEnlazada<T> {
 
     // TODO: Implementa el método agregarAlFinal
     agregarAlFinal(valor: T): void {
-        // Agregar un nuevo nodo al final de la lista
+        const nuevoNodo = new Nodo(valor);
+
+        if (!this.cabeza) {
+            // Si la lista está vacía, el nuevo nodo es la cabeza
+            this.cabeza = nuevoNodo;
+            return;
+        }
+    
+        let actual = this.cabeza;
+        while (actual.siguiente) { // mientras haya un siguiente nodo
+            actual = actual.siguiente; // avanzamos
+        }
+    
+        actual.siguiente = nuevoNodo; // enlazamos el nuevo nodo
     }
 
     // TODO: Implementa el método agregarAlInicio
     agregarAlInicio(valor: T): void {
         // Agregar un nuevo nodo al inicio de la lista
+        const nuevoNodo = new Nodo(valor);
+        nuevoNodo.siguiente = this.cabeza; // el nuevo nodo apunta a la cabeza actual
+        this.cabeza = nuevoNodo;
     }
 
     // TODO: Implementa el método eliminarDelInicio

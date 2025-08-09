@@ -15,25 +15,26 @@ class Pila<T> {
     // TODO: Implementa el método pop
     pop(): T | undefined {
         // Remover y retornar el último elemento
-        return undefined;
+        return this.elementos.pop()
+        
     }
 
     // TODO: Implementa el método peek
     peek(): T | undefined {
         // Ver el último elemento sin removerlo
-        return undefined;
+        return this.elementos[this.elementos.length - 1];
     }
 
     // TODO: Implementa el método isEmpty
     isEmpty(): boolean {
         // Verificar si la pila está vacía
-        return false;
+        return this.elementos.length === 0;
     }
 
     // TODO: Implementa el método size
     size(): number {
         // Retornar el tamaño de la pila
-        return 0;
+        return this.elementos.length;
     }
 }
 
@@ -44,30 +45,31 @@ class Cola<T> {
     // TODO: Implementa el método enqueue
     enqueue(elemento: T): void {
         // Agregar elemento al final de la cola
+        this.elementos.push(elemento);
     }
 
     // TODO: Implementa el método dequeue
     dequeue(): T | undefined {
         // Remover y retornar el primer elemento
-        return undefined;
+        return this.elementos.shift();
     }
 
     // TODO: Implementa el método front
     front(): T | undefined {
         // Ver el primer elemento sin removerlo
-        return undefined;
+        return this.elementos[0];
     }
 
     // TODO: Implementa el método isEmpty
     isEmpty(): boolean {
         // Verificar si la cola está vacía
-        return false;
+        return this.elementos.length === 0;
     }
 
     // TODO: Implementa el método size
     size(): number {
         // Retornar el tamaño de la cola
-        return 0;
+        return this.elementos.length;
     }
 }
 
@@ -76,7 +78,18 @@ class Cola<T> {
 function verificarParentesisBalanceados(cadena: string): boolean {
     // TODO: Implementa la lógica aquí
     // Usa una pila para verificar que los paréntesis estén balanceados
-    return false;
+    let pila: string[] = [];
+    for (let caracter of cadena){
+        if( caracter === '('  ){
+            pila.push(caracter)
+        }
+        else if ( caracter === ')') {
+            if ( pila.length === 0) return false;
+            pila.pop();
+         } 
+    }
+
+    return pila.length === 0;
 }
 
 // Ejercicio 4: Invertir una cola usando una pila
@@ -84,7 +97,21 @@ function verificarParentesisBalanceados(cadena: string): boolean {
 function invertirCola<T>(cola: Cola<T>): Cola<T> {
     // TODO: Implementa la lógica aquí
     // Usa una pila auxiliar para invertir la cola
-    return new Cola<T>();
+    const pila = new Pila<T>();
+    while (!cola.isEmpty()){
+        const elemento = cola.dequeue();
+        if ( elemento !== undefined ) { 
+            pila.push(elemento); }
+    }
+    while (!pila.isEmpty()) {
+        const elemento = pila.pop();
+        if (elemento !== undefined) {
+            cola.enqueue(elemento);
+        }
+    }
+
+
+    return cola;
 }
 
 // Ejercicio 5: Implementar una Cola de Prioridad simple
@@ -94,24 +121,29 @@ class ColaPrioridad<T> {
     // TODO: Implementa el método enqueue
     enqueue(item: T, prioridad: number): void {
         // Agregar elemento con su prioridad
+        this.elementos.push({ item, prioridad });
+        this.elementos.sort((a, b) => a.prioridad - b.prioridad);
     }
 
     // TODO: Implementa el método dequeue
     dequeue(): T | undefined {
         // Remover y retornar el elemento con mayor prioridad
-        return undefined;
+        const elemento = this.elementos.shift(); // El de mayor prioridad ya está primero
+        return elemento?.item;
+        
     }
 
     // TODO: Implementa el método peek
     peek(): T | undefined {
         // Ver el elemento con mayor prioridad sin removerlo
-        return undefined;
+        return this.elementos[0]?.item;
+        
     }
 
     // TODO: Implementa el método isEmpty
     isEmpty(): boolean {
         // Verificar si la cola está vacía
-        return false;
+        return this.elementos.length === 0;
     }
 }
 
